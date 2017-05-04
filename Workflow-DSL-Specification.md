@@ -1,0 +1,42 @@
+Note: Workflow DSL spec still experimental and will probably change in the coming days as it evolves.
+
+Written in YAML, each workflow should be placed in its own file. It has the following components:
+* name: Name of the workflow. This workflow will be referenced in swagger spec using this name. No spaces.
+* description: Arbitrary text containing workflow description. Optional.
+* tasks: Map of task names to task objects. These specify the list of tasks available to this workflow. Currently tasks cannot be shared across different workflows. (WIP)
+* start: List of tasks which form the starting point for the workflow. All these tasks will be called concurrently.
+* output: Output object to be returned by the workflow.
+* output-on-error: Output object to be returned by the workflow in case of an unexpected error. (Not implemented yet)
+
+# Task Object
+A task object is a map of following attributes:
+* action: Name of the action associated with the task.
+* input: Map of input name to value. Value of each parameter is a JSON-compliant type such as number, string etc, dictionary or list. It can also be an expression to extract values from existing data values.
+* timeout: Currently implemented only for swagger actions. This is an integer value specifying in milliseconds the timeout for upstream HTTP requests.
+* publish: Map of variables to publish to the workflow context. Any JSON-compatible data structure optionally containing expression to select precisely what needs to be published. Published variables will be accessible for downstream tasks via using expressions. Optional.
+* publish-on-error: Same as publish but evaluated in case of task execution failures. Optional
+* on-success: List of task to boolean expression mapping which will run after the task has completed successfully. If the expression specified as value for that task evaluates to `true` then the task is executed. All tasks in this list are executed concurrently. Optional.
+* on-error: Like on-success but run in case of task failure. Optional.
+* on-complete: Like on-success but these tasks are run on both success and error, and these tasks are run after on-success/on-error tasks. (Not implemented yet)
+
+## Actions
+An action is a reference to either a generated swagger operation, or a custom task which can be placed in `actions` package present in the project folder.
+Swagger actions are referenced as `clients.<client_name>.<operation_method>_<underscored path>`
+If you are referring to `GET` operation on path `/to/path/<some_id>` for client `newapi1`, then the action will be `clients.newapi1.get_to_path_some_id`. This is not straightforward and a solution is being worked on.
+
+Custom Actions are referred to as `actions.<underscored action name>`.
+Custom actions need to be placed in `actions` package with function definition like:
+```go
+func MyCustomAction(all_params *map[string]interface{}) (*interface{}, error) {
+}
+```
+This can be referenced using both `actions.my_custom_action` and `actions.MyCustomAction`. `all_params` has the entire main variable bucket to act on.
+
+## Input variables
+For a task containing a swagger action, the input variables correspond to the input variables specified in the swagger definition of that client. How these variables are sent (as headers, path parameter or query parameter) is specified in the swagger spec.
+
+## Expressions
+Expressions can be used to extract data from the variable buckets available to the action. These buckets are:
+* main: This bucket contains the input variables to the workflow and all other temporary variables published by the previous tasks. Input variables to the workflow correspond to the attribute names specified in the `main.yml` swagger definition for the service.
+* constants: This bucket contains all the constants defined in the `config.yml` file.
+* action: This bucket has a limited scope and only refers to the object returned by an action.
