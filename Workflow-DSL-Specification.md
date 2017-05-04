@@ -40,3 +40,10 @@ Expressions can be used to extract data from the variable buckets available to t
 * main: This bucket contains the input variables to the workflow and all other temporary variables published by the previous tasks. Input variables to the workflow correspond to the attribute names specified in the `main.yml` swagger definition for the service.
 * constants: This bucket contains all the constants defined in the `config.yml` file.
 * action: This bucket has a limited scope and only refers to the object returned by an action.
+
+Expressions are of the format <%expression_type expression %>. Currently only jmespath expressions are supported. A sample expression is:
+```
+<%jmes main.latest_post.id %>
+```
+This will get the variable latest_post.id from the `main` variables bucket. Likewise you can refer to other buckets.
+Other planned expression types are JQ and template expressions.
