@@ -45,5 +45,5 @@ Expressions are of the format <%expression_type expression %>. Currently only jm
 ```
 <%jmes main.latest_post.id %>
 ```
-This will get the variable latest_post.id from the `main` variables bucket. Likewise you can refer to other buckets.
+This will get the variable `latest_post.id` from the `main` variables bucket. Likewise you can refer to other buckets.
 Other planned expression types are JQ and template expressions.
