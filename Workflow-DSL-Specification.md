@@ -1,4 +1,4 @@
-Note: Workflow DSL spec still experimental and will probably change in the coming days as it evolves.
+Note: Workflow DSL spec is still experimental and will probably change in the coming days as it evolves.
 
 Written in YAML, each workflow should be placed in its own file. It has the following components:
 * name: Name of the workflow. This workflow will be referenced in swagger spec using this name. No spaces.
@@ -9,15 +9,25 @@ Written in YAML, each workflow should be placed in its own file. It has the foll
 * output-on-error: Output object to be returned by the workflow in case of an unexpected error. (Not implemented yet)
 
 # Task Object
-A task object is a map of following attributes:
-* action: Name of the action associated with the task.
-* input: Map of input name to value. Value of each parameter is a JSON-compliant type such as number, string etc, dictionary or list. It can also be an expression to extract values from existing data values.
-* timeout: Currently implemented only for swagger actions. This is an integer value specifying in milliseconds the timeout for upstream HTTP requests.
+A task object has the following common attributes:
 * publish: Map of variables to publish to the workflow context. Any JSON-compatible data structure optionally containing expression to select precisely what needs to be published. Published variables will be accessible for downstream tasks via using expressions. Optional.
 * publish-on-error: Same as publish but evaluated in case of task execution failures. Optional
 * on-success: List of task to boolean expression mapping which will run after the task has completed successfully. If the expression specified as value for that task evaluates to `true` then the task is executed. All tasks in this list are executed concurrently. Optional.
 * on-error: Like on-success but run in case of task failure. Optional.
 * on-complete: Like on-success but these tasks are run on both success and error, and these tasks are run after on-success/on-error tasks. (Not implemented yet)
+
+A task can be of a simple type or a loop type. The attributes for a simple type are:
+* action: Name of the action associated with the task.
+* input: Map of input name to value. Value of each parameter is a JSON-compliant type such as number, string etc, dictionary or list. It can also be an expression to extract values from existing data values.
+* timeout: Currently implemented only for swagger actions. This is an integer value specifying in milliseconds the timeout for upstream HTTP requests.
+
+A loop type task can be made to iterate over an array and call another task with a new context based on each loop element. The attributes for a loop type are:
+* with-items: An expression which specifies an array over which this task iterates.
+* loop: A loop object describing the loop. Its attributes are:
+** task: The name of the task (not action) which is called on every iteration.
+** input: Similar to input attribute for task object, but it specifies the `main` context of the task being called. All variables specified here become part of a new main bucket passed on to the task.
+** publish: A loop task publishes a list of results instead of a single result. This is a map of variable names to expression for an element in the list. Optional
+** publish-on-error: Same as publish but evaluated in case element task execution fails. Optional
 
 ## Actions
 An action is a reference to either a generated swagger operation, or a custom task which can be placed in `actions` package present in the project folder.
