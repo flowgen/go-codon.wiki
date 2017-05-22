@@ -50,6 +50,8 @@ Expressions can be used to extract data from the variable buckets available to t
 * main: This bucket contains the input variables to the workflow and all other temporary variables published by the previous tasks. Input variables to the workflow correspond to the attribute names specified in the `main.yml` swagger definition for the service.
 * constants: This bucket contains all the constants defined in the `config.yml` file.
 * action: This bucket has a limited scope and only refers to the object returned by an action.
+* item: This bucket has a limited scope valid only in `loop` definition. It refers to the current item of an array being looped over.
+* task: This bucket has a limited scope and only in `loop.publish` expressions. It refers to the `main` bucket of a child task called in the loop.
 
 Expressions are of the format <%expression_type expression %>. Currently only jmespath expressions are supported. A sample expression is:
 ```
