@@ -26,7 +26,7 @@ This will bootstrap your project and setup files and folders needed for subseque
 ## Setting up Upstream Services
 Place swagger specification for all your upstream APIs in the folder `spec/clients`. These will be converted to client libraries. The name of the client library will be decided by the name of the swagger YML file. If you place `newapi.yml` the client library name will be `newapi`.
 
-Generated libraries will have to be initialized for specific endpoint clients. Clients of these libraries will have to be declared in the config file `config.yml` at the project's root folder like:
+Generated libraries will have to be initialized for specific upstream endpoints. Clients of these libraries will have to be declared in the config file `config.yml` at the project's root folder like:
 ```yml
 endpoints:
   newapi1:
@@ -34,12 +34,12 @@ endpoints:
     host: newapi1.example.com
     client: newapi
 ```
-Adding this section to your config file will instantiate an instance of `newapi` library with these settings and name as `newapi1`.
+Adding this section to your config file will instantiate an instance of `newapi` library with these settings and object name as `Newapi1`.
 
 In the config file you can also add any constants like boolean flags or authentication keys in the section `contants`. These contants will be available for use in the workflow.
 
 ## Designing your APIs
-Write a swagger specification for the API you will be serving using this application, and place it in `spec/server/main.yml`. The file name must be this. You can use JSON references supported by swagger to split it into multiple files but the starting point of the spec should be `main.yml`.
+Write a swagger specification for the API you will be serving using this application, and place it in `spec/server/main.yml`. The file name must be `main.yml`. You can use JSON references supported by swagger to split it into multiple files but the starting point of the spec should be `main.yml`.
 
 Codon adds two extensions to Swagger specification: `x-workflow` and `x-template`.
 
