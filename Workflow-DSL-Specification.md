@@ -24,10 +24,10 @@ A task can be of a simple type or a loop type. The attributes for a simple type 
 A loop type task can be made to iterate over an array and call another task with a new context based on each loop element. The attributes for a loop type are:
 * with-items: An expression which specifies an array over which this task iterates.
 * loop: A loop object describing the loop. Its attributes are:
-** task: The name of the task (not action) which is called on every iteration.
-** input: Similar to input attribute for task object, but it specifies the `main` context of the task being called. All variables specified here become part of a new main bucket passed on to the task.
-** publish: A loop task publishes a list of results instead of a single result. This is a map of variable names to expression for an element in the list. Optional
-** publish-on-error: Same as publish but evaluated in case element task execution fails. Optional
+    * task: The name of the task (not action) which is called on every iteration.
+    * input: Similar to input attribute for task object, but it specifies the `main` context of the task being called. All variables specified here become part of a new main bucket passed on to the task.
+    * publish: A loop task publishes a list of results instead of a single result. This is a map of variable names to expression for an element in the list. Optional
+    * publish-on-error: Same as publish but evaluated in case element task execution fails. Optional
 
 ## Actions
 An action is a reference to either a generated swagger operation, or a custom task which can be placed in `actions` package present in the project folder.
