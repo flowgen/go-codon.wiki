@@ -7,6 +7,8 @@ The specification of a Web API application includes three components:
 
 Codon generates a Go REST service just by writing YML!
 
+After reading through this page you can read the [tutorial](https://github.com/grofers/go-codon/wiki/Tutorial) for something more specific.
+
 # Installation
 Download the latest binary from Github releases and put it in your `GOBIN` directory. Or to install from source do:
 ```sh
