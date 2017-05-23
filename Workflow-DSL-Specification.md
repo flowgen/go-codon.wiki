@@ -13,8 +13,8 @@ A task object has the following common attributes:
 * publish: Map of variables to publish to the workflow context. Any JSON-compatible data structure optionally containing expression to select precisely what needs to be published. Published variables will be accessible for downstream tasks via using expressions. Optional.
 * publish-on-error: Same as publish but evaluated in case of task execution failures. Optional
 * on-success: List of task to boolean expression mapping which will run after the task has completed successfully. If the expression specified as value for that task evaluates to `true` then the task is executed. All tasks in this list are executed concurrently. Optional.
-* on-error: Like on-success but run in case of task failure. Optional.
-* on-complete: Like on-success but these tasks are run on both success and error, and these tasks are run after on-success/on-error tasks. (Not implemented yet)
+* on-error: Like on-success but run in case of task failure. Optional. (Not implemented yet)
+* on-complete: Like on-success but these tasks are run on both success and error, and these tasks are run after on-success/on-error tasks.
 
 A task can be of a simple type or a loop type. The attributes for a simple type are:
 * action: Name of the action associated with the task.
@@ -27,7 +27,7 @@ A loop type task can be made to iterate over an array and call another task with
     * task: The name of the task (not action) which is called on every iteration.
     * input: Similar to input attribute for task object, but it specifies the `main` context of the task being called. All variables specified here become part of a new main bucket passed on to the task.
     * publish: A loop task publishes a list of results instead of a single result. This is a map of variable names to expression for an element in the list. Optional
-    * publish-on-error: Same as publish but evaluated in case element task execution fails. Optional
+    * publish-on-error: Same as publish but evaluated in case element task execution fails. Optional (Not implemented yet)
 
 ## Actions
 An action is a reference to either a generated swagger operation, or a custom task which can be placed in `actions` package present in the project folder.
