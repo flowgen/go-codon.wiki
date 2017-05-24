@@ -59,6 +59,6 @@ Expressions are of the format <%expression_type expression %>. Currently only [j
 ```
 This will get the variable `latest_post.id` from the `main` variables bucket. Likewise you can refer to other buckets.
 
-There are some extensions added to standard jmespath to make it usable. They are documented here: Jmespath extensions.
+There are some extensions added to standard jmespath to make it usable. They are documented here: [Jmespath extensions](https://github.com/grofers/go-codon/wiki/Jmespath-extensions).
 
 Other planned expression types are JQ and template expressions.
