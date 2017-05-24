@@ -46,16 +46,19 @@ This can be referenced using both `actions.my_custom_action` and `actions.MyCust
 For a task containing a swagger action, the input variables correspond to the input variables specified in the swagger definition of that client. How these variables are sent (as headers, path parameter or query parameter) is specified in the swagger spec.
 
 ## Expressions
-Expressions can be used to extract data from the variable buckets available to the action. These buckets are:
+Expressions can be used to extract data from the variable buckets available in that context. These buckets are:
 * main: This bucket contains the input variables to the workflow and all other temporary variables published by the previous tasks. Input variables to the workflow correspond to the attribute names specified in the `main.yml` swagger definition for the service.
 * constants: This bucket contains all the constants defined in the `config.yml` file.
 * action: This bucket has a limited scope and only refers to the object returned by an action.
 * item: This bucket has a limited scope valid only in `loop` definition. It refers to the current item of an array being looped over.
 * task: This bucket has a limited scope and only in `loop.publish` expressions. It refers to the `main` bucket of a child task called in the loop.
 
-Expressions are of the format <%expression_type expression %>. Currently only jmespath expressions are supported. A sample expression is:
+Expressions are of the format <%expression_type expression %>. Currently only [jmespath](http://jmespath.org/) expressions are supported. A sample expression is:
 ```
 <%jmes main.latest_post.id %>
 ```
 This will get the variable `latest_post.id` from the `main` variables bucket. Likewise you can refer to other buckets.
+
+There are some extensions added to standard jmespath to make it usable. They are documented here: Jmespath extensions.
+
 Other planned expression types are JQ and template expressions.
