@@ -71,6 +71,13 @@ make generate
 ```
 This should generate all the required go code for this service based on your spec.
 
+## Partial Generation of code
+Generating only portions of the project during development might be useful. Run the following make command to generate just the workflow:
+```sh
+make ARGS="-w" generate
+```
+`-w` is passed on to underlying `codon` command. Specifying `-s` and `-c` will build server and upstream client components as well.
+
 # Building the server
 After generating the code from specification, run
 ```sh
