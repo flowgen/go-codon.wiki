@@ -11,6 +11,8 @@ Written in YAML, each workflow should be placed in its own file. It has the foll
 * `output-on-error`: Output object to be returned by the workflow in case of an unexpected error. (Not implemented yet)
 
 # Task Object
+Have a look at the [Task Phases](https://github.com/grofers/go-codon/wiki/Task-Phases) to understand how these elements get used during task execution.
+
 A task object has the following common attributes:
 * `publish`: List of variables to publish to the workflow context. Any JSON-compatible data structure optionally containing expression to select precisely what needs to be published. Published variables will be accessible for downstream tasks via using expressions. Optional.
 * `publish-on-error`: Same as publish but evaluated in case of task execution failures. Optional
