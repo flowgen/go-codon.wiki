@@ -59,7 +59,7 @@ paths:
 
 Hitting `/health` with `GET` request will trigger the `get_health` workflow.
 
-Template extension can specify template details for post-processing. More details can be found here.
+Template extension can specify template details for post-processing. More details can be found [here](https://github.com/grofers/go-codon/wiki/Post-processing-with-templates).
 
 # Writing the workflow
 Workflow DSL specification can be found [here](https://github.com/grofers/go-codon/wiki/Workflow-DSL-Specification). Workflows should be placed in the folder `spec/server/workflows`. You can use any directory structure within this folder but workflow names must be unique as they are used to reference them.
