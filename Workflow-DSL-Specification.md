@@ -3,11 +3,11 @@ Note: Workflow DSL spec is still experimental and will probably change in the co
 You can refer to the examples while reading this: [https://github.com/grofers/go-codon/tree/master/examples](https://github.com/grofers/go-codon/tree/master/examples)
 
 Written in YAML, each workflow should be placed in its own file. It has the following components:
-* `name`: Name of the workflow. This workflow will be referenced in swagger spec using this name. No spaces.
+* `name`: Name of the workflow. This workflow will be referenced in swagger spec using this name. This name must be unique to the project. The workflow file can be organized into any directory structures inside the folder `spec/server/workflows/`. The name may only have alphanumeric characters or underscores.
 * `description`: Arbitrary text containing workflow description. Optional.
 * `tasks`: Map of task names to task objects. These specify the list of tasks available to this workflow. Currently tasks cannot be shared across different workflows. (WIP)
 * `start`: List of tasks which form the starting point for the workflow. All these tasks will be called concurrently.
-* `output`: Output object to be returned by the workflow.
+* `output`: Output object to be returned by the workflow. This will be rendered as json object in response. If a template renderer is attached to this API, then this output is passed on to the template as root object.
 * `output-on-error`: Output object to be returned by the workflow in case of an unexpected error. (Not implemented yet)
 
 # Task Object
