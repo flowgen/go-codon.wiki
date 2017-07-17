@@ -54,3 +54,29 @@ publish-on-complete:
   - variable2: <%jmes expr2 %>
 ```
 As with `publish` all the variables are published in order. So expr2 can use `main.variable1` for its evaluation.
+
+# Iterative tasks
+Tasks can be simple as described above but they can also be complex iterating over a list using the element `with-items`. The `action` phase of an iterative task behaves differently:
+
+```yml
+get_all_comments:
+  with-items: <%jmes main.posts %>
+  loop:
+    task: get_comments
+    input:
+      postId: <%jmes item.id %>
+    publish:
+      combined: <%jmes {"post_details":item,"comments":task.comments} %>
+```
+
+For the task `get_all_comments`, `action` element is missing as it is mutually exclusive with `with-items` element. When the Action Phase of this task is executed, it will iterate over the list supplied by the expression `<%jmes main.posts %>` and in each iteration the current object is placed in the variable bucket `item`. `loop` element specifies what is to be done with each item. In this case task `get_comments` is called for each member of the list in `with-items`.
+
+`get_comments` is not a function of an http client or a custom action. It is another task in the same workflow. This is where iterative task is different from simple tasks. Simple task calls an action in its action phase. An iterative task calls another task iteratively. Similarly `input` element here does not refer to the arguments for that action but a new `main` context for each task in the iteration. The `main` variable bucket available to the parent task is not automatically passed on to the child tasks (which are called iteratively). A new context is created for each iteration to keep logical separation. (All tasks in the loop are called concurrently).
+
+Similarly, `publish` element of `loop` also behaves differently. Here we are publishing a list variable `combined` after the looped tasks are finished. And the expression `<%jmes {"post_details":item,"comments":task.comments} %>` specifies each element of the list which is published to `combined` variable rather than the contents of the data being published. The variable bucket `task` refers to the main bucket of each subtask after execution of the subtask is finished.
+
+To recap, the task `get_all_comments` will iterate over each post in the list `main.posts` and call the task `get_comments` for each post with its own main bucket consisting of `postId: <%jmes item.id %>` and the final result of each subtask is published to variable `combined` which is a list with every element evaluated using expression `<%jmes {"post_details":item,"comments":task.comments} %>`. So comments of `main.posts[0]` will be available in `main.combined[0]` and so on. A full example can be read [here](https://github.com/grofers/go-codon/blob/master/examples/jplaceholder/spec/server/workflows/posts_comments.yml).
+
+While `<task>/loop/publish` behaves in this manner, `<task>/publish` is still available for simple publishing after the looping is done. Publish phase (and the rest of the subsequent phases) execute normally.
+
+Similar to `<task>/loop/publish` we have `<task>/loop/publish-on-error`
