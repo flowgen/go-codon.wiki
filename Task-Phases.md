@@ -28,8 +28,29 @@ on-success:
   - get_comments: true
   - get_likes: <%jmes main.latest_post.has_likes %>
 ```
-In the above example the tasks `get_comments` and `get_likes` are called concurrently. The task `get_likes` is called only when the expression `<%jmes main.latest_post.has_likes %>` evaluates to true. These expressions can only be boolean conditional expressions which decide whether the subsequent task is to be called.
+In the above example the tasks `get_comments` and `get_likes` are called concurrently. The task `get_likes` is called only when the expression `<%jmes main.latest_post.has_likes %>` evaluates to true and `get_comments` is always called. These expressions can only be boolean conditional expressions which decide whether the subsequent task is to be called.
 
 The task executor then waits until all the tasks called concurrently are finished.
 
-Similar to `on-success` we have `on-error`
+Similar to `on-success` we have `on-error`.
+
+## 4. Complete Phase
+After all the subsequent tasks from previous phase are finished, the task executor calls the tasks specified in `on-complete` element. These tasks are called in sequence (not concurrently) and regardless of whether action was success or failure. The structure of this element is same as `on-success`. This construct can be used to perform clean up tasks or perform tasks serially.
+
+```yml
+on-complete:
+  - task1: <%jmes expr1 %>
+  - task2: <%jmes expr2 %>
+```
+
+`expr2` is evaluated only when `task1` finishes. So `expr2` can use any variable published by `task1`
+
+## 5. Publish Complete
+`publish-on-complete` element is processed in the last phase of the task. Here variables are published regardless of success or failure of the task's action. Its structure is similar to `publish` element.
+
+```yml
+publish-on-complete:
+  - variable1: <%jmes expr1 %>
+  - variable2: <%jmes expr2 %>
+```
+As with `publish` all the variables are published in order. So expr2 can use `main.variable1` for its evaluation.
