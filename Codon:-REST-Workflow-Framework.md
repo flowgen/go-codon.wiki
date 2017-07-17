@@ -10,10 +10,14 @@ Codon generates a Go REST service just by writing YML!
 After reading through this page you can read the [tutorial](https://github.com/grofers/go-codon/wiki/Tutorial) for something more specific.
 
 # Installation
+Set up your Golang development environment ([Getting Started](https://golang.org/doc/install)). Set your `GOPATH` and `GOBIN` directories. Also add `GOBIN` to your `PATH` so that golang tools can be used in command line.
+
 Download the latest binary from Github releases and put it in your `GOBIN` directory. Or to install from source do:
 ```sh
-go get github.com/grofers/go-codon
-cd $GOPATH/src/github.com/grofers/go-codon
+mkdir -p $GOPATH/src/github.com/grofers
+cd $GOPATH/src/github.com/grofers
+git clone git@github.com:grofers/go-codon.git
+cd go-codon
 make install
 ```
 
