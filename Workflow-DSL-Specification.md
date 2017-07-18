@@ -57,12 +57,18 @@ Expressions can be used to extract data from the variable buckets available in t
 * `item`: This bucket has a limited scope valid only in `loop` definition. It refers to the current item of an array being looped over.
 * `task`: This bucket has a limited scope and only in `loop.publish` expressions. It refers to the `main` bucket of a child task called in the loop.
 
-Expressions are of the format <%expression_type expression %>. Currently only [jmespath](http://jmespath.org/) expressions are supported. A sample expression is:
-```
-<%jmes main.latest_post.id %>
-```
-This will get the variable `latest_post.id` from the `main` variables bucket. Likewise you can refer to other buckets.
+Expressions are of the format <%expression_type expression %>. Expression types currently supported:
+* [jmespath](http://jmespath.org/)
+  
+  A sample expression is:
+  ```
+  <%jmes main.latest_post.id %>
+  ```
+  There are some extensions added to standard jmespath to make it usable. They are documented here: [Jmespath extensions](https://github.com/grofers/go-codon/wiki/Jmespath-extensions).
+* [Django](https://github.com/grofers/pongo2) template expression: You can specify an expression using django template tags. The rendered string is parsed as json expression. A sample expression is:
+  ```
+  <%jngo {{ main.latest_post.id }} %>
+  ```
+  This can be helpful for string concatenation and formatting. Note: Custom filters are not available to `jngo` expressions yet.
 
-There are some extensions added to standard jmespath to make it usable. They are documented here: [Jmespath extensions](https://github.com/grofers/go-codon/wiki/Jmespath-extensions).
-
-Other planned expression types are JQ and template expressions.
+These expressions will get the variable `latest_post.id` from the `main` variables bucket. Likewise you can refer to other buckets.
