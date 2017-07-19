@@ -1,23 +1,70 @@
 Apart from the jmespath functionality [documented on their site](http://jmespath.org/specification.html) some extensions had to be added:
-1. Support for json.Number values as the current implementation does not support it.
 
-2. Support for json meta tags in for struct objects. If Json has been unmarshaled into a struct instead of a map, you can use json meta tag of a child to refer to it in jmespath.
+#### 1. Support for json.Number values as the current implementation does not support it.
+`codon` (and `swagger`) parses json from incoming HTTP responses using the `UseNumber()` directive of the decoder. It does so to preserve the number format of an upstream response, otherwise all numbers will converted to float and be returned downstream as float. `jmespath` does not support operations on `json.Number` types natively.
+
+#### 2. Support for json meta tags in for struct objects.
+If Json has been unmarshaled into a struct instead of a map, you can use json meta tag of a child to refer to it in jmespath. This functionality was initially added because `swagger` decodes into structs for validation. However `swagger` templates were changed to use `mapstructure` to get map from struct before jmespath operations. 
 Implementation is O(n) for getting every tag. Needs improvement.
 
-3. Added `$` to refer to root node. Sometimes you need to break out of local context (`@`) to refer to elements in the root node.
+#### 3. Added `$` to refer to root node.
+Sometimes you need to break out of local context (`@`) to refer to elements relative to the root node. Consider this json:
+```json
+{
+  "main": {
+    "item_list": [
+      {
+        "item_id": 1,
+        "item_val": "1"
+      },
+      {
+        "item_id": 5,
+        "item_val": "2"
+      }
+    ]
+  },
+  "item": 5
+}
+```
+If you need to get an item with id 5 from the list `main.item_list` you can use jmespath expression ``main.item_list[?item_id==`5`]``. But if you need to fetch this dynamically depending on value of `item` then you need to break out of local context inside the select: `main.item_list[?item_id==$.item]` (`item_id` can be directly referenced because it is relative to the current node). Support for `$` was added because `codon` workflows store all the data in variable buckets which need to be accessed via `jmespath`.
 
-4. `dedup` and `dedup_by` function to "de-duplicate" elements of an array. This functions removes duplicate elements and returns an array with unique elements.
-A function countmap() might be better as dedup() would be equivalent of countmap().keys(). But that isnt implemented yet.
+#### 4. `dedup` and `dedup_by` function to "de-duplicate" elements of an array.
+This functions removes duplicate elements and returns an array with unique elements. A function countmap() might be better as dedup() would be equivalent of countmap().keys(). But that isnt implemented yet.
+Example json:
+```json
+{
+  "main": {
+    "my_list": [1,2,6,2,7]
+  }
+}
+```
+The `jmespath` expression `dedup(main.my_list)` would return `[1,2,6,7]`.
+`dedup_by` does something similar but it operates on a list of objects (instead of strings or numbers) and dedups by an expression on the objects:
+```json
+{
+  "main": {
+    "my_list": [
+      {
+        "id": 1
+      },
+      {
+        "id": 1
+      }
+    ]
+  }
+}
+```
+`dedup_by(main.my_list, &id)` would evaluate to `[{"id": 1}]`
 
-5. Support for `&` expressions as key when performing [multi select hash](http://jmespath.org/specification.html#multiselect-hash).
+#### 5. Support for `&` expressions as key when performing [multi select hash](http://jmespath.org/specification.html#multiselect-hash)
 
-6. Functions `zip`, `from_items` and `to_object` which are still being discussed upstream [here](https://github.com/jmespath/jmespath.site/pull/21).
+#### 6. Functions `zip`, `from_items` and `to_object` which are still being discussed upstream [here](https://github.com/jmespath/jmespath.site/pull/21).
 
-7. Function `get` to dynamically get value from a key expressions.
+#### 7. Function `get` to dynamically get value from a key expressions.
 
-8. `shuffle` function which takes in an array and randomly shuffles the elements of the array and returns it.
+#### 8. `shuffle` function which takes in an array and randomly shuffles the elements of the array and returns it.
 
-9. Custom functions: A layer on top of internal function caller of go-jmespath which allows the user of the library to add their own functions.
+#### 9. Custom functions: A layer on top of internal function caller of go-jmespath which allows the user of the library to add their own functions.
 
 To use custom jmespath function inside a workflow the function must be registered with the library before the server is started itself. In any file in package `restapi` of your project, write your function:
 ```go
