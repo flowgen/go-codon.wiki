@@ -87,10 +87,10 @@ After generating the code from specification, run
 ```sh
 make build
 ```
-This will build the code and place a binary in your project folder.
+This will build the code and place a binary in your project folder. You might have to fix the build command in the `Makefile`.
 
 # Adding middlewares
-`go-swagger` abstracts out the router for the server in its go-openapi runtime project. But it provides net/http interfaces to configure your server with middlewares and any other one time initialization you need to do. This is present in `server/restapi/configure_<service_name>.go` after generating the code. Explanation for each configure function is provided in comments. This file is generated only once and is to be committed in your repository.
+`go-swagger` abstracts out the router for the server in its [go-openapi runtime](https://github.com/go-openapi/runtime) project. But it provides net/http interfaces to configure your server with middlewares and any other one time initialization you need to do. This is present in `server/restapi/configure_<service_name>.go` after generating the code. Explanation for each configure function is provided in comments. This file is generated only once and is to be committed in your repository.
 
 # Editing code generator templates
 Code generation is handled through templates. These templates are present in `spec/templates`. They can be edited to change generated code.
