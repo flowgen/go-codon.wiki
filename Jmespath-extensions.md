@@ -57,12 +57,29 @@ The `jmespath` expression `dedup(main.my_list)` would return `[1,2,6,7]`.
 `dedup_by(main.my_list, &id)` would evaluate to `[{"id": 1}]`
 
 #### 5. Support for `&` expressions as key when performing [multi select hash](http://jmespath.org/specification.html#multiselect-hash)
+If you have a json as:
+```json
+{"foo": "a", "bar": "b", "key": "my_key_name"}
+```
+you can construct a json object by using the jmespath query `{newfoo: foo, newbar: bar}`, where `newfoo` is the key name. But if you want a dynamic response based on the value of `key` you can not used the expression `{&key: foo}`. The expression `&key` is evaluated to `"my_key_name"` and the final result would be `{"my_key_name": "a"}`.
 
 #### 6. Functions `zip`, `from_items` and `to_object` which are still being discussed upstream [here](https://github.com/jmespath/jmespath.site/pull/21).
 
 #### 7. Function `get` to dynamically get value from a key expressions.
+Useful for getting a value from an object by using a key from another expression. Consider this use case:
+```json
+{"foo": "a", "bar": "b", "key": "bar"}
+```
+Lets say you need to construct a new object with only one key from the value of `key` and the corresponding value. That is, the output should be `{"bar": "b"}`. But if the json input was `{"foo": "a", "bar": "b", "key": "bar"}` the output should be `{"foo": "a"}`. The jmespath expression for this would be `{&baz: get(@, baz)}`. `get(@, baz)` would get from current object the value of the key evaluated from `baz`.
 
 #### 8. `shuffle` function which takes in an array and randomly shuffles the elements of the array and returns it.
+Example json:
+```json
+{
+  "list": [1,2,3]
+}
+```
+The jmespath expression `shuffle(list)` would return `[1,3,2]` or `[2,1,3]` and so on.
 
 #### 9. Custom functions: A layer on top of internal function caller of go-jmespath which allows the user of the library to add their own functions.
 
