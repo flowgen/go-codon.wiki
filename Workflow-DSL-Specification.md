@@ -72,3 +72,24 @@ Expressions are of the format <%expression_type expression %>. Expression types 
   This can be helpful for string concatenation and formatting. Note: Custom filters are not available to `jngo` expressions yet.
 
 These expressions will get the variable `latest_post.id` from the `main` variables bucket. Likewise you can refer to other buckets.
+
+# Output object
+Output object specifies the final output to be returned to the client, or a template renderer if a renderer is attached to the API. Output object even supports multi-level objects:
+```yml
+output:
+    body:
+        key1:
+            subkey1: <%jmes main.subkey1 %>
+            subkey2: <%jmes main.subkey2 %>
+        key2:
+            subkey3: <%jmes main.subkey3 %>
+            subkey4: <%jmes main.subkey4 %>
+    status_code: <%jmes main.status_code %>
+```
+
+Output has the following children:
+- `body`: json representation of the body to be returned in the response
+- `status_code`: integer value to be returned as status code
+- `headers`(optional): A dictionary object specifying the response header name to value map, to be sent to the client
+
+All the children of `output` support expressions at any level. Read more about post-processing [here](https://github.com/grofers/go-codon/wiki/Post-processing-with-templates).
