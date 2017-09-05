@@ -70,7 +70,7 @@ Useful for getting a value from an object by using a key from another expression
 ```json
 {"foo": "a", "bar": "b", "key": "bar"}
 ```
-Lets say you need to construct a new object with only one key from the value of `key` and the corresponding value. That is, the output should be `{"bar": "b"}`. But if the json input was `{"foo": "a", "bar": "b", "key": "bar"}` the output should be `{"foo": "a"}`. The jmespath expression for this would be `{&baz: get(@, baz)}`. `get(@, baz)` would get from current object the value of the key evaluated from `baz`.
+Lets say you need to construct a new object with only one key from the value of `key` and the corresponding value. That is, the output should be `{"bar": "b"}`. But if the json input was `{"foo": "a", "bar": "b", "key": "foo"}` the output should be `{"foo": "a"}`. The jmespath expression for this would be `{&key: get(@, key)}`. `get(@, key)` would get from current object the value of the key evaluated from `key`.
 
 #### 8. `shuffle` function which takes in an array and randomly shuffles the elements of the array and returns it.
 Example json:
