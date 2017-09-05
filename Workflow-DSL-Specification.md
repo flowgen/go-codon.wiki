@@ -1,6 +1,6 @@
 Note: Workflow DSL spec is still experimental and will probably change in the coming days as it evolves.
 
-You can refer to the examples while reading this: [https://github.com/grofers/go-codon/tree/master/examples](https://github.com/grofers/go-codon/tree/master/examples)
+You can refer to the examples while reading this: [https://github.com/grofers/codon-examples](https://github.com/grofers/codon-examples)
 
 Written in YAML, each workflow should be placed in its own file. It has the following components:
 * `name`: Name of the workflow. This workflow will be referenced in swagger spec using this name. This name must be unique to the project. The workflow file can be organized into any directory structures inside the folder `spec/server/workflows/`. The name may only have alphanumeric characters or underscores.
