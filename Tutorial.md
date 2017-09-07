@@ -1,4 +1,4 @@
-A step by step tutorial for example at [examples/jplaceholder](https://github.com/grofers/go-codon/tree/master/examples/jplaceholder).
+A step by step tutorial for example at [examples/jplaceholder](https://github.com/grofers/codon-examples/tree/master/jplaceholder).
 
 Please go through [this explanation](https://github.com/grofers/go-codon/wiki/Codon:-REST-Workflow-Framework) of various steps involved before reading this tutorial.
 
