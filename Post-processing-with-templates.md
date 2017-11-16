@@ -59,7 +59,7 @@ The a template could be written with name `spec/server/templates/pets/dogs.tmpl`
 
 For go-codon, a go implementation for `django` templates is provided using [`pongo2`](https://github.com/flosch/pongo2). There are a bunch of [caveats](https://github.com/flosch/pongo2#caveats) attached to pongo2, so please check them out.
 
-`go-codon` uses a [fork](https://github.com/grofers/pongo2) of pongo2 which has an extra "inbuilt" filters like `key` (used above). If you want to use the original, you can obviously change the glide dependency file to use the original fork. Pongo2 also allows you to specify custom filters for use in its templates. A json filter can be added by creating a file `server/restapi/pongo_filters.go`:
+`go-codon` uses a [fork](https://github.com/flowgen/pongo2) of pongo2 which has an extra "inbuilt" filters like `key` (used above). If you want to use the original, you can obviously change the glide dependency file to use the original fork. Pongo2 also allows you to specify custom filters for use in its templates. A json filter can be added by creating a file `server/restapi/pongo_filters.go`:
 ```go
 package restapi
 

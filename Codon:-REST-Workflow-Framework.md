@@ -7,16 +7,16 @@ The specification of a Web API application includes three components:
 
 Codon generates a Go REST service just by writing YML!
 
-After reading through this page you can read the [tutorial](https://github.com/grofers/go-codon/wiki/Tutorial) for something more specific.
+After reading through this page you can read the [tutorial](https://github.com/flowgen/go-codon/wiki/Tutorial) for something more specific.
 
 # Installation
 Set up your Golang development environment ([Getting Started](https://golang.org/doc/install)). Set your `GOPATH` and `GOBIN` directories. Also add `GOBIN` to your `PATH` so that golang tools can be used in command line.
 
 Download the latest binary from Github releases and put it in your `GOBIN` directory. Or to install from source do:
 ```sh
-mkdir -p $GOPATH/src/github.com/grofers
-cd $GOPATH/src/github.com/grofers
-git clone git@github.com:grofers/go-codon.git
+mkdir -p $GOPATH/src/github.com/flowgen
+cd $GOPATH/src/github.com/flowgen
+git clone git@github.com:flowgen/go-codon.git
 cd go-codon
 make install
 ```
@@ -63,10 +63,10 @@ paths:
 
 Hitting `/health` with `GET` request will trigger the `get_health` workflow.
 
-Template extension can specify template details for post-processing. More details can be found [here](https://github.com/grofers/go-codon/wiki/Post-processing-with-templates).
+Template extension can specify template details for post-processing. More details can be found [here](https://github.com/flowgen/go-codon/wiki/Post-processing-with-templates).
 
 # Writing the workflow
-Workflow DSL specification can be found [here](https://github.com/grofers/go-codon/wiki/Workflow-DSL-Specification). Workflows should be placed in the folder `spec/server/workflows`. You can use any directory structure within this folder but workflow names must be unique as they are used to reference them.
+Workflow DSL specification can be found [here](https://github.com/flowgen/go-codon/wiki/Workflow-DSL-Specification). Workflows should be placed in the folder `spec/server/workflows`. You can use any directory structure within this folder but workflow names must be unique as they are used to reference them.
 
 # Generating code
 Run the following make command to generate code:

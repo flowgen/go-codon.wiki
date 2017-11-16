@@ -1,6 +1,6 @@
 Note: Workflow DSL spec is still experimental and will probably change in the coming days as it evolves.
 
-You can refer to the examples while reading this: [https://github.com/grofers/codon-examples](https://github.com/grofers/codon-examples)
+You can refer to the examples while reading this: [https://github.com/flowgen/codon-examples](https://github.com/flowgen/codon-examples)
 
 Written in YAML, each workflow should be placed in its own file. It has the following components:
 * `name`: Name of the workflow. This workflow will be referenced in swagger spec using this name. This name must be unique to the project. The workflow file can be organized into any directory structures inside the folder `spec/server/workflows/`. The name may only have alphanumeric characters or underscores.
@@ -11,7 +11,7 @@ Written in YAML, each workflow should be placed in its own file. It has the foll
 * `output-on-error`: Output object to be returned by the workflow in case of an unexpected error. (Not implemented yet)
 
 # Task Object
-Have a look at the [Task Phases](https://github.com/grofers/go-codon/wiki/Task-Phases) to understand how these elements get used during task execution.
+Have a look at the [Task Phases](https://github.com/flowgen/go-codon/wiki/Task-Phases) to understand how these elements get used during task execution.
 
 A task object has the following common attributes:
 * `publish`: List of variables to publish to the workflow context. Any JSON-compatible data structure optionally containing expression to select precisely what needs to be published. Published variables will be accessible for downstream tasks via using expressions. Optional.
@@ -64,8 +64,8 @@ Expressions are of the format <%expression_type expression %>. Expression types 
   ```
   <%jmes main.latest_post.id %>
   ```
-  There are some extensions added to standard jmespath to make it usable. They are documented here: [Jmespath extensions](https://github.com/grofers/go-codon/wiki/Jmespath-extensions).
-* [Django](https://github.com/grofers/pongo2) template expression: You can specify an expression using django template tags. The rendered string is parsed as json expression. A sample expression is:
+  There are some extensions added to standard jmespath to make it usable. They are documented here: [Jmespath extensions](https://github.com/flowgen/go-codon/wiki/Jmespath-extensions).
+* [Django](https://github.com/flowgen/pongo2) template expression: You can specify an expression using django template tags. The rendered string is parsed as json expression. A sample expression is:
   ```
   <%jngo {{ main.latest_post.id }} %>
   ```
@@ -92,4 +92,4 @@ Output has the following children:
 - `status_code`: integer value to be returned as status code
 - `headers`(optional): A dictionary object specifying the response header name to value map, to be sent to the client
 
-All the children of `output` support expressions at any level. Read more about post-processing [here](https://github.com/grofers/go-codon/wiki/Post-processing-with-templates).
+All the children of `output` support expressions at any level. Read more about post-processing [here](https://github.com/flowgen/go-codon/wiki/Post-processing-with-templates).

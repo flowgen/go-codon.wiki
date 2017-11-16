@@ -1,6 +1,6 @@
-A step by step tutorial for example at [examples/jplaceholder](https://github.com/grofers/codon-examples/tree/master/jplaceholder).
+A step by step tutorial for example at [examples/jplaceholder](https://github.com/flowgen/codon-examples/tree/master/jplaceholder).
 
-Please go through [this explanation](https://github.com/grofers/go-codon/wiki/Codon:-REST-Workflow-Framework) of various steps involved before reading this tutorial.
+Please go through [this explanation](https://github.com/flowgen/go-codon/wiki/Codon:-REST-Workflow-Framework) of various steps involved before reading this tutorial.
 
 # Bootstrapping
 Navigate to your project folder inside `GOPATH` and run:
@@ -9,11 +9,11 @@ codon init
 ```
 
 # Setting up Upstream Services
-In this example we will be hitting fake API called [JSON Placeholder](https://jsonplaceholder.typicode.com/). You can find the swagger specification of this API [here](https://github.com/grofers/go-codon/blob/master/examples/jplaceholder/spec/clients/jplaceholder.yml). Place this file at `spec/clients/jplaceholder.yml`.
+In this example we will be hitting fake API called [JSON Placeholder](https://jsonplaceholder.typicode.com/). You can find the swagger specification of this API [here](https://github.com/flowgen/go-codon/blob/master/examples/jplaceholder/spec/clients/jplaceholder.yml). Place this file at `spec/clients/jplaceholder.yml`.
 
 You will notice that all response definitions are set to `#/definitions/ObjectResponse`. This is done because complex response structures are not supported yet but generic objects are. Once the support is added, this will no longer be needed.
 
-Next we would need to define an instance of this service in `config.yml` file. The result would look like [this](https://github.com/grofers/go-codon/blob/master/examples/jplaceholder/config.yml):
+Next we would need to define an instance of this service in `config.yml` file. The result would look like [this](https://github.com/flowgen/go-codon/blob/master/examples/jplaceholder/config.yml):
 ```yaml
 endpoints:
   jplaceholder:
@@ -24,7 +24,7 @@ endpoints:
 This will define a service with name as `Jplaceholder` and using the client library `jplaceholder` generated from `jplaceholder.yml`. `scheme` and `host` define the upstream url where this service resides. You can define multiple services using the same client library.
 
 # Designing your APIs
-Swagger specification of the REST API being served is to be defined at [`spec/server/main.yml`](https://github.com/grofers/go-codon/blob/master/examples/jplaceholder/spec/server/main.yml).
+Swagger specification of the REST API being served is to be defined at [`spec/server/main.yml`](https://github.com/flowgen/go-codon/blob/master/examples/jplaceholder/spec/server/main.yml).
 
 As with upstream APIs, you will notice that all response definitions are set to `#/definitions/ObjectResponse`. Complex response definitions are not supported yet. Apart from this, there are `x-workflow` swagger extensions used for every method object. For every method of a path you can specify the workflow name to trigger.
 
@@ -42,7 +42,7 @@ In `paths` add:
           $ref: '#/definitions/ObjectResponse'
 ```
 Hitting `/health` with `GET` request will return a response based on `get_health` workflow.
-We will define a `get_health` workflow in the file [spec/server/workflows/health.yml](https://github.com/grofers/go-codon/blob/master/examples/jplaceholder/spec/server/workflows/health.yml). The workflow is pretty simple:
+We will define a `get_health` workflow in the file [spec/server/workflows/health.yml](https://github.com/flowgen/go-codon/blob/master/examples/jplaceholder/spec/server/workflows/health.yml). The workflow is pretty simple:
 ```yaml
 name: get_health
 
@@ -70,7 +70,7 @@ This API fetches the latest post for a user and then fetches the latest comment 
           $ref: '#/definitions/ObjectResponse'
 ```
 
-The workflow `get_latest_comment` can be found at [spec/server/workflows/latest_comment.yml](https://github.com/grofers/go-codon/blob/master/examples/jplaceholder/spec/server/workflows/latest_comment.yml).
+The workflow `get_latest_comment` can be found at [spec/server/workflows/latest_comment.yml](https://github.com/flowgen/go-codon/blob/master/examples/jplaceholder/spec/server/workflows/latest_comment.yml).
 
 We specify the name of the workflow as:
 ```yaml
@@ -137,7 +137,7 @@ This example helps explain how loops work. Posts API is defined in `main.yml` as
           $ref: '#/definitions/ObjectResponse'
 ```
 
-The workflow `get_posts_comments` can be found at [`spec/server/workflows/posts_comments.yml`](https://github.com/grofers/go-codon/blob/master/examples/jplaceholder/spec/server/workflows/posts_comments.yml). This workflow must get the posts for a user and the comments for each post in the response.
+The workflow `get_posts_comments` can be found at [`spec/server/workflows/posts_comments.yml`](https://github.com/flowgen/go-codon/blob/master/examples/jplaceholder/spec/server/workflows/posts_comments.yml). This workflow must get the posts for a user and the comments for each post in the response.
 
 The first task `get_posts` is similar to previous API:
 ```yaml
